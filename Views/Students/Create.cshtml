@@ -1,0 +1,40 @@
+@model StudentManagement.Models.Student
+
+<div class="container mt-4">
+    <h2>Жаңа студент қосу</h2>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label>Аты</label>
+            <input asp-for="FirstName" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Тегі</label>
+            <input asp-for="LastName" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Мамандығы</label>
+            <input asp-for="Specialty" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Студенттің суреті</label>
+            <input type="file" name="imageFile"
+                   class="form-control"
+                   accept=".jpg,.jpeg,.png,.webp" />
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Сақтау
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Артқа
+        </a>
+    </form>
+</div>
